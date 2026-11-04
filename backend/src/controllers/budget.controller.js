@@ -3,7 +3,11 @@ import { Budget } from "../models/budget.model.js";
 export const createBudget = async (req, res, next) => {
   try {
     const { category, amount, year, month } = req.body;
-    if (!category || !amount || !year || !month);
+    if (!category || amount == null || !year || !month) {
+      return res.status(400).json({
+        message: "All fields are required",
+      });
+    }
 
     const isduplicatbudget = await Budget.findOne({
       user: req.user._id,
