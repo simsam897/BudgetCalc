@@ -20,7 +20,7 @@ export const AuthProvider = ({ children }) => {
 
       return response.data;
     } catch (error) {
-       throw error;
+      throw error;
     } finally {
       setLoading(false);
     }
@@ -30,17 +30,19 @@ export const AuthProvider = ({ children }) => {
 
   const signin = async (formData) => {
     setLoading(true);
+
     try {
       const response = await API.post("/auth/signin", formData);
 
       return response.data;
     } catch (error) {
-      console.log(error.message);
+      console.log("Signin error:", error.message);
+
+      throw error; // Important!
     } finally {
       setLoading(false);
     }
   };
-
   const value = {
     signin,
     signup,
