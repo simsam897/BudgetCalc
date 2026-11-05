@@ -2,6 +2,7 @@ import express from "express";
 import authRouter from "./src/routes/auth.route.js";
 import categoryRouter from "./src/routes/category.route.js";
 import budgetRouter from "./src/routes/budget.route.js";
+import purchaseRouter from "./src/routes/purchase.route.js";
 import cookieParser from "cookie-parser";
 import cors from "cors";
 const app = express();
@@ -21,4 +22,5 @@ app.use(
 app.use("/api/auth", authRouter);
 app.use("/api/category", categoryRouter);
 app.use("/api/budget", budgetRouter);
+app.use("/api/purchase", purchaseRouter);
 export default app;
