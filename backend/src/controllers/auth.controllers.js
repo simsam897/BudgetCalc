@@ -70,7 +70,7 @@ export const signin = async (req, res, next) => {
       })
       .json({
         message: "user signin successfull",
-        user: {
+        data: {
           _id: user._id,
           username: user.username,
           email: user.email,
@@ -103,5 +103,18 @@ export const getCurrentUser = async (req, res, next) => {
     });
   } catch (error) {
     message: error.message;
+  }
+};
+
+export const signout = async (req, res, next) => {
+  try {
+    return res.clearCookie("token").status(200).json({
+      message: "Sign out successfully",
+    });
+  } catch (error) {
+    return res.status(500).json({
+      sucess: false,
+      message: error.message,
+    });
   }
 };
