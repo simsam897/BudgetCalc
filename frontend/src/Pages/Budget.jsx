@@ -56,7 +56,7 @@ const Budget = () => {
   const getBudget = async () => {
     try {
       setLoading(true);
-      const response = await API.get("/budget/get");
+      const response = await API.get("/budget/getallbudgets");
       setBudget(response.data.budget || []);
     } catch (err) {
       console.log(err.message);
@@ -121,7 +121,7 @@ const Budget = () => {
             </p>
           </div>
 
-          <Link to="/create-budget" className={primaryButton}>
+          <Link to="/createbudget" className={primaryButton}>
             <Plus size={18} />
             New Budget
           </Link>
