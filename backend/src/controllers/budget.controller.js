@@ -8,18 +8,16 @@ export const createBudget = async (req, res, next) => {
         message: "All fields are required",
       });
     }
-
-    const isduplicatbudget = await Budget.findOne({
+    const isDuplicateBudget = await Budget.findOne({
       user: req.user._id,
       category,
-      amount,
       year,
       month,
     });
 
-    if (isduplicatbudget) {
+    if (isDuplicateBudget) {
       return res.status(400).json({
-        message: "duplicate request ! budget is already exist",
+        message: "Budget already exists for this category and month",
       });
     }
 
@@ -50,7 +48,7 @@ export const createBudget = async (req, res, next) => {
 
 export const getAllBudget = async (req, res, next) => {
   try {
-    const budget = await Budget.findOne({
+    const budget = await Budget.find({
       user: req.user._id,
     }).populate([
       {
