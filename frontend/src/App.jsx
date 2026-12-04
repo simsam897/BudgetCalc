@@ -2,11 +2,12 @@ import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import Layout from "./Layout/Layout";
 import Signin from "./Pages/Auth/Signin";
 import Signup from "./Pages/Auth/Signup";
-import { AuthProvider } from "./Context/AuthContext";
+
 import Dashboard from "./Pages/Dashboard";
 import Budget from "./Pages/Budget";
 import CreateBudget from "./Pages/CreateBudget";
-
+import BudgetDetails from "./Pages/BudgetDetails";
+import { AuthProvider } from "./Context/AuthContext";
 
 const router = createBrowserRouter([
   {
@@ -34,6 +35,11 @@ const router = createBrowserRouter([
       {
         path: "/createbudget",
         element: <CreateBudget />,
+      },
+
+      {
+        path: "/budget/:id",
+        element: <BudgetDetails />,
       },
     ],
   },
