@@ -5,7 +5,10 @@ import budgetRouter from "./src/routes/budget.route.js";
 import purchaseRouter from "./src/routes/purchase.route.js";
 import dashboardRouter from "./src/routes/dashboard.route.js";
 import cookieParser from "cookie-parser";
+import dotenv from "dotenv";
 import cors from "cors";
+
+dotenv.config();
 const app = express();
 
 app.use(express.json());
@@ -14,7 +17,7 @@ app.use(cookieParser());
 
 app.use(
   cors({
-    origin: "http://localhost:5173",
+    origin: process.env.FRONTEND_URL,
     methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
     credentials: true,
   }),
