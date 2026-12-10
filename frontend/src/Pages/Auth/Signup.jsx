@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "motion/react";
 import { Lottie } from "lottie-react";
 import signupAnimation from "../../assets/signup-animation.json";
@@ -17,7 +17,6 @@ import {
 } from "lucide-react";
 
 import { useAuth } from "../../Context/AuthContext";
-
 const Signup = () => {
   const [formData, setFormData] = useState({
     username: "",
@@ -27,7 +26,8 @@ const Signup = () => {
 
   const [error, setError] = useState("");
   const [showPassword, setShowPassword] = useState(false);
-
+  const navigate = useNavigate();
+  const [success, setSuccess] = useState("");
   const { signup, loading } = useAuth();
 
   // Basic password-length indicator
@@ -55,10 +55,25 @@ const Signup = () => {
   // Submit signup form
   const handleSubmit = async (e) => {
     e.preventDefault();
+
     setError("");
+    setSuccess("");
 
     try {
-      await signup(formData);
+      const response = await signup(formData);
+
+      setSuccess(response.message || "Account created successfully!");
+
+      setFormData({
+        username: "",
+        email: "",
+        password: "",
+      });
+
+      // Navigate to signin after showing notification
+      setTimeout(() => {
+        navigate("/signin");
+      }, 1500);
     } catch (err) {
       const message =
         err.response?.data?.message ||
@@ -271,6 +286,24 @@ const Signup = () => {
                   )}
                 </AnimatePresence>
               </div>
+
+              <AnimatePresence>
+                {success && (
+                  <motion.div
+                    key="signup-success"
+                    initial={{ opacity: 0, y: -8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -8 }}
+                    role="status"
+                    className="rounded-xl border border-emerald-500/20 bg-emerald-500/10 p-3.5 text-sm text-emerald-300"
+                  >
+                    <div className="flex items-center gap-2">
+                      <CheckCircle2 size={18} />
+                      <p>{success}</p>
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
 
               {/* Backend error */}
               <AnimatePresence>
