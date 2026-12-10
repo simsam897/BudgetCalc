@@ -64,8 +64,8 @@ export const signin = async (req, res, next) => {
       .status(201)
       .cookie("token", token, {
         httpOnly: true,
-        secure: false,
-        sameSite: "strict",
+        secure: true,
+        sameSite: "none",
         maxAge: 24 * 60 * 60 * 1000,
       })
       .json({
@@ -102,7 +102,10 @@ export const getCurrentUser = async (req, res, next) => {
       },
     });
   } catch (error) {
-    message: error.message;
+    return res.status(500).json({
+      sucess: false,
+      message: error.message,
+    });
   }
 };
 
